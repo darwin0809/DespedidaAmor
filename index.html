@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unas palabras desde el corazón</title>
+<style>
+  :root { --rose:#c46d83; --ink:#55434a; --paper:#fffaf8; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; padding:32px 16px;
+    display:flex; justify-content:center; align-items:center;
+    font-family: Georgia, "Times New Roman", serif; color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 15%, #f8dfe5 0, transparent 32%),
+      radial-gradient(circle at 88% 85%, #f4e5d9 0, transparent 35%),
+      linear-gradient(135deg,#fdf1f1,#f8eee8 55%,#f5e8ee);
+  }
+  .letter {
+    width:min(760px,100%); padding:clamp(26px,6vw,58px);
+    background:rgba(255,250,248,.92); border:1px solid #ead5d8;
+    border-radius:22px; box-shadow:0 18px 55px rgba(116,68,82,.13);
+    position:relative; overflow:hidden; animation:appear 1.1s ease both;
+  }
+  .letter:before {
+    content:""; position:absolute; inset:12px; border:1px solid #f0dfe1;
+    border-radius:15px; pointer-events:none;
+  }
+  .top { text-align:center; position:relative; margin-bottom:30px; }
+  .heart { font-size:28px; color:var(--rose); display:block; margin-bottom:12px; animation:pulse 2.5s infinite; }
+  h1 { font-size:clamp(25px,5vw,36px); font-weight:normal; margin:0; color:#9d596b; letter-spacing:.3px; }
+  .subtitle { font-family:Arial,sans-serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#b58b94; margin-top:12px; }
+  .content { position:relative; font-size:clamp(16px,2.2vw,18px); line-height:1.9; }
+  p { margin:0 0 20px; }
+  .closing { text-align:center; margin-top:34px; color:#a45e72; font-size:clamp(20px,4vw,25px); font-style:italic; line-height:1.7; }
+  .signature { display:block; margin-top:12px; font-size:14px; color:#b58b94; font-style:normal; letter-spacing:1px; }
+  .footer { text-align:center; margin-top:30px; color:#c6a3aa; font-size:12px; letter-spacing:2px; }
+  @keyframes appear { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
+  @keyframes pulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.12)} }
+  @media (prefers-reduced-motion: reduce) { * {animation:none!important;} }
+</style>
+</head>
+<body>
+<main class="letter">
+  <header class="top">
+    <span class="heart">♡</span>
+    <h1>Unas palabras desde el corazón</h1>
+    <div class="subtitle">Con todo mi cariño</div>
+  </header>
+
+  <section class="content">
+    <p>No sé si estas palabras lleguen en el momento correcto o si realmente cambien algo, pero necesito decirlas. La verdad es que nunca quise que las cosas terminaran así. Sé que actué de forma egoísta e impulsiva, aunque mi intención era salvar lo que teníamos, porque valía la pena. Actué incorrectamente y entiendo el estrés, la ansiedad y la rabia que te causé. Te pido perdón desde mi corazón. Sé que ya no debo insistir y no lo haré, para que estés cómoda y tranquila.</p>
+
+    <p>Me duele mucho soltarte, porque realmente te amo y quiero formar algo bonito contigo; no me lo imagino con nadie más. Te agradezco cada conversación, cada momento, cada risa que pudimos compartir. Me llevo solo recuerdos bonitos de lo que fuimos: cuando jugábamos, mirábamos películas o simplemente me acompañabas a lugares y yo te los mostraba. Tal vez para ti sean cosas simples, pero para mí significaron mucho. Cada vez que estaba contigo sentía tranquilidad, amor y paz, y eso no lo había sentido con nadie. Eres una de las personas más importantes para mí; recuérdalo siempre.</p>
+
+    <p>Aunque nuestra historia no duró todo lo que me hubiera gustado —o bueno, de pronto aún tenemos la oportunidad de seguirla escribiendo más adelante—, el tiempo que duró dejó una huella que no voy a olvidar. Contigo aprendí muchas cosas, conocí el amor y también a mí mismo de una mejor forma.</p>
+
+    <p>Quiero pedirte perdón por mis errores, por las veces en que mis inseguridades, miedos o decisiones terminaron lastimándote. Nunca fue mi intención hacerte daño y lamento profundamente no haber podido cuidar mejor lo que teníamos.</p>
+
+    <p>De corazón, te deseo que te vaya bien en todo y que cumplas tus metas. No dejes que nadie te trate mal; busca siempre lo mejor para ti. Cuídate, porque ya no podré hacerlo yo. Que siempre tengas motivos para sonreír. Igualmente, si quieres hablar, necesitas ayuda o apoyarte en alguien, yo estaré. Solo tengo amor para ti.</p>
+
+    <p>Admito que te extraño y te voy a extrañar como nunca: tu forma de ser, nuestras conversaciones, tus ocurrencias y todas esas pequeñas cosas que hicieron que te volvieras especial para mí.</p>
+
+    <p>Pero entiendo que seguir aferrándome a ti me está lastimando mucho. Realmente me gustaría tener una oportunidad para demostrarte que puedo ser mejor y que, aunque ya lo sabes, nunca te haría faltar amor. Perdón si este mensaje te incomoda o te disgusta. A mí me gustaría que pudiéramos ser amigos.</p>
+
+    <p>Me despido agradecido por todo lo que vivimos. Cuídate mucho, come bien, no te conformes con nada y recuerda el valor que tienes. Te amo con toda mi alma. Espero que esto sea un hasta pronto y no un hasta nunca.</p>
+  </section>
+
+  <div class="closing">
+    Chao…<br>
+    Recuerda que para mí eres y serás<br>
+    mi pequeñita, superpequeñita.
+    <span class="signature">♡</span>
+  </div>
+  <div class="footer">ESCRITO CON AMOR, TE AMA DARWIN</div>
+</main>
+</body>
+</html>
