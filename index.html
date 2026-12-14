@@ -16,11 +16,20 @@
       radial-gradient(circle at 88% 85%, #f4e5d9 0, transparent 35%),
       linear-gradient(135deg,#fdf1f1,#f8eee8 55%,#f5e8ee);
   }
+  .falling-photos {
+    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .falling-photo {
+    position:absolute; top:-100px; left:var(--photo-left); width:var(--photo-size);
+    height:var(--photo-size); object-fit:cover; border:2px solid rgba(255,255,255,.85);
+    border-radius:8px; opacity:.62; box-shadow:0 3px 12px rgba(116,68,82,.16);
+    animation:photo-fall var(--fall-duration) linear var(--fall-delay) infinite;
+  }
   .letter {
     width:min(760px,100%); padding:clamp(26px,6vw,58px);
     background:rgba(255,250,248,.92); border:1px solid #ead5d8;
     border-radius:22px; box-shadow:0 18px 55px rgba(116,68,82,.13);
-    position:relative; overflow:hidden; animation:appear 1.1s ease both;
+    position:relative; z-index:1; overflow:hidden; animation:appear 1.1s ease both;
   }
   .letter:before {
     content:""; position:absolute; inset:12px; border:1px solid #f0dfe1;
@@ -35,12 +44,68 @@
   .closing { text-align:center; margin-top:34px; color:#a45e72; font-size:clamp(20px,4vw,25px); font-style:italic; line-height:1.7; }
   .signature { display:block; margin-top:12px; font-size:14px; color:#b58b94; font-style:normal; letter-spacing:1px; }
   .footer { text-align:center; margin-top:30px; color:#c6a3aa; font-size:12px; letter-spacing:2px; }
+  .memories-toggle, .carousel-control {
+    border:1px solid #d9aab5; border-radius:999px; background:#fff8f8;
+    color:#9d596b; font:inherit; cursor:pointer; transition:background .2s, transform .2s;
+  }
+  .memories-toggle { display:block; margin:24px auto 0; padding:12px 22px; }
+  .memories-toggle:hover, .carousel-control:hover { background:#f8e5e9; transform:translateY(-1px); }
+  .memories-toggle:focus-visible, .carousel-control:focus-visible { outline:3px solid #c46d83; outline-offset:3px; }
+  .memories { margin-top:28px; text-align:center; }
+  .memories h2 { margin:0 0 16px; color:#9d596b; font-size:clamp(20px,4vw,26px); font-weight:normal; }
+  .memory-frame { margin:0; padding:10px; border:1px solid #ead5d8; border-radius:16px; background:#fff; }
+  .memory-frame img {
+    display:block; width:100%; height:clamp(220px,55vw,480px);
+    object-fit:contain; border-radius:10px; background:#f8f1f0;
+  }
+  .memory-frame figcaption { padding:12px 4px 2px; color:#a45e72; font-size:15px; }
+  .carousel-controls { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:16px; }
+  .carousel-control { padding:9px 16px; font-size:15px; }
+  .memory-count { min-width:64px; color:#b58b94; font-family:Arial,sans-serif; font-size:13px; }
+  .final-card {
+    width:min(440px,calc(100% - 32px)); padding:clamp(26px,6vw,40px);
+    border:1px solid #ead5d8; border-radius:20px; background:var(--paper);
+    color:var(--ink); text-align:center; box-shadow:0 18px 55px rgba(116,68,82,.2);
+  }
+  .final-card::backdrop { background:rgba(70,40,48,.45); }
+  .final-card h2 { margin:0 0 16px; color:#9d596b; font-size:25px; font-weight:normal; }
+  .final-message { line-height:1.7; }
+  .final-card-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .wait-response { margin:18px 0 0; color:#a45e72; font-style:italic; }
+  .whatsapp-link { display:inline-block; margin-top:8px; text-decoration:none; }
+  .goodbye-screen {
+    position:fixed; inset:0; z-index:10; display:grid; place-items:center;
+    padding:24px; background:linear-gradient(135deg,#fdf1f1,#f8eee8 55%,#f5e8ee);
+    color:#9d596b; text-align:center;
+  }
+  .goodbye-screen[hidden] { display:none; }
+  .farewell-message {
+    max-width:min(1200px,100%); margin:0; overflow-wrap:break-word;
+    font-size:clamp(2rem,8vw,7.5rem); line-height:1.08; font-weight:bold;
+    text-shadow:0 8px 28px rgba(116,68,82,.16);
+    animation:farewell 4s ease-in-out both;
+  }
   @keyframes appear { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
   @keyframes pulse { 0%,100% {transform:scale(1)} 50% {transform:scale(1.12)} }
-  @media (prefers-reduced-motion: reduce) { * {animation:none!important;} }
+  @keyframes photo-fall {
+    from { transform:translateY(-15vh) rotate(-8deg); }
+    to { transform:translateY(120vh) rotate(8deg); }
+  }
+  @keyframes farewell {
+    0% {opacity:0; transform:translateY(18px) scale(.96)}
+    16%,72% {opacity:1; transform:translateY(0) scale(1)}
+    100% {opacity:0; transform:translateY(-12px) scale(.98)}
+  }
+  .close-fallback { margin:20px 0 0; color:#a45e72; font:16px Arial,sans-serif; }
+  @media (prefers-reduced-motion: reduce) {
+    * {animation:none!important;}
+    .falling-photos {display:none;}
+    .farewell-message {animation:farewell 2s ease-in-out both!important;}
+  }
 </style>
 </head>
 <body>
+<div class="falling-photos" aria-hidden="true"></div>
 <main class="letter">
   <header class="top">
     <span class="heart">♡</span>
@@ -75,6 +140,146 @@
     <span class="signature">♡</span>
   </div>
   <div class="footer">ESCRITO CON AMOR, TE AMA DARWIN</div>
+  <button class="memories-toggle" type="button" aria-expanded="false" aria-controls="memories">Mira nuestros recuerdos</button>
+  <section class="memories" id="memories" aria-label="Carrusel de recuerdos" hidden>
+    <h2>Nuestros recuerdos</h2>
+    <figure class="memory-frame">
+      <img src="img/Captura de pantalla 2025-12-28 221253.png" alt="Recuerdo 1 de 9">
+      <figcaption>Un momento que guardo con cariño. ♡</figcaption>
+    </figure>
+    <div class="carousel-controls">
+      <button class="carousel-control" type="button" id="previous-memory" aria-label="Mostrar recuerdo anterior">← Anterior</button>
+      <span class="memory-count" aria-live="polite">1 / 9</span>
+      <button class="carousel-control" type="button" id="next-memory" aria-label="Mostrar siguiente recuerdo">Siguiente →</button>
+    </div>
+  </section>
 </main>
+<section class="goodbye-screen" id="goodbye-screen" role="status" aria-live="assertive" hidden>
+  <p class="farewell-message" id="farewell-message">Te amooooooo, gracias por todo princesa, adios vida mia</p>
+  <p class="close-fallback" id="close-fallback" hidden>Esta ventana no se pudo cerrar automáticamente. Puedes cerrarla manualmente.</p>
+</section>
+<dialog class="final-card" id="final-card" aria-labelledby="final-card-title" aria-describedby="final-message">
+  <h2 id="final-card-title">Es el fin?</h2>
+  <p class="final-message" id="final-message">Supongo que ya no habran mas recuerdos, te deseo lo mejor hoy y siempre, no me quiero ir, estoy llorando mientras escribo y hago esto, perdoname por el mal que te hice. Supongo que este es el final de nuestra historia, o no?</p>
+  <div class="final-card-actions">
+    <button class="carousel-control" type="button" id="goodbye-button">Adios</button>
+    <button class="carousel-control" type="button" id="wait-button">Espera</button>
+  </div>
+  <div class="wait-response" id="wait-response" aria-live="polite" hidden>
+    <p>Está bien, aquí te espero. ♡</p>
+    <p>¿Quieres decirme algo?</p>
+    <a class="carousel-control whatsapp-link" href="https://wa.me/573206078767" target="_blank" rel="noopener noreferrer">Abrir chat de WhatsApp</a>
+  </div>
+</dialog>
+<script>
+  async function startFallingPhotos() {
+    const response = await fetch("Fondo/manifest.json");
+    if (!response.ok) throw new Error(`No se pudo leer Fondo/manifest.json (${response.status}).`);
+
+    const photoNames = await response.json();
+    if (!Array.isArray(photoNames) || photoNames.length === 0 || !photoNames.every(name => typeof name === "string")) {
+      throw new Error("Fondo/manifest.json debe contener una lista de nombres de imagen.");
+    }
+
+    for (let index = photoNames.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [photoNames[index], photoNames[randomIndex]] = [photoNames[randomIndex], photoNames[index]];
+    }
+
+    const fallingPhotos = document.querySelector(".falling-photos");
+    const fallingPhotoCount = Math.min(Math.ceil(18 * 1.2), photoNames.length);
+    let nextFallingPhoto = fallingPhotoCount % photoNames.length;
+    for (let index = 0; index < fallingPhotoCount; index++) {
+      const photo = document.createElement("img");
+      photo.className = "falling-photo";
+      photo.src = `Fondo/${encodeURIComponent(photoNames[index])}`;
+      photo.alt = "";
+      photo.style.setProperty("--photo-left", `${Math.random() * 96}%`);
+      photo.style.setProperty("--photo-size", `${44 + Math.random() * 28}px`);
+      photo.style.setProperty("--fall-duration", `${14 + Math.random() * 12}s`);
+      photo.style.setProperty("--fall-delay", `${-Math.random() * 26}s`);
+      photo.addEventListener("animationiteration", () => {
+        photo.src = `Fondo/${encodeURIComponent(photoNames[nextFallingPhoto])}`;
+        nextFallingPhoto = (nextFallingPhoto + 1) % photoNames.length;
+      });
+      fallingPhotos.append(photo);
+    }
+  }
+  startFallingPhotos().catch(error => console.error("Error al cargar las fotos de fondo:", error));
+
+  const memories = [
+    "img/Captura de pantalla 2025-12-28 221253.png",
+    "img/Captura de pantalla 2026-12-01 193709.png",
+    "img/Captura de pantalla 2026-06-14 223337.png",
+    "img/Captura de pantalla 2026-07-25 180733.png",
+    "img/Captura de pantalla 2026-08-27 004637.png",
+    "img/recuerdo1.jpeg",
+    "img/recuerdo2.jpeg",
+    "img/recuerdo3.jpeg",
+    "img/recuerdo4.jpeg"
+  ];
+  const memoryCaptions = [
+    "Nuestra granjita, nuestro hogar. ♡",
+    "cada momento unico, los mejores fotografos?.",
+    "el mejor duo, donde todo comenzo.",
+    "no hagas ruido... la mejor arquera del mundo.",
+    "nuestras islas, nuestra historia en cada piedra.",
+    "lo que queriamos tener.",
+    "nuestro vinculo, nuestro amor.",
+    "somos nosotros version ninjas ajaja.",
+    "a donde fueramos, el duo inseparable, y demasiado pros."
+  ];
+  const toggle = document.querySelector(".memories-toggle");
+  const carousel = document.querySelector("#memories");
+  const image = carousel.querySelector("img");
+  const caption = carousel.querySelector("figcaption");
+  const count = carousel.querySelector(".memory-count");
+  const nextButton = carousel.querySelector("#next-memory");
+  const finalCard = document.querySelector("#final-card");
+  const goodbyeScreen = document.querySelector("#goodbye-screen");
+  const farewellMessage = document.querySelector("#farewell-message");
+  const closeFallback = document.querySelector("#close-fallback");
+  const waitResponse = document.querySelector("#wait-response");
+  let currentMemory = 0;
+
+  function showMemory(index) {
+    currentMemory = (index + memories.length) % memories.length;
+    image.src = memories[currentMemory];
+    image.alt = `Recuerdo ${currentMemory + 1} de ${memories.length}`;
+    caption.textContent = memoryCaptions[currentMemory];
+    count.textContent = `${currentMemory + 1} / ${memories.length}`;
+    nextButton.textContent = currentMemory === memories.length - 1 ? "¿Siguiente más?" : "Siguiente →";
+  }
+
+  toggle.addEventListener("click", () => {
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isExpanded));
+    carousel.hidden = isExpanded;
+    toggle.textContent = isExpanded ? "Mira nuestros recuerdos" : "Ocultar recuerdos";
+    if (!isExpanded) carousel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  carousel.querySelector("#previous-memory").addEventListener("click", () => showMemory(currentMemory - 1));
+  nextButton.addEventListener("click", () => {
+    if (currentMemory === memories.length - 1) {
+      finalCard.showModal();
+      return;
+    }
+    showMemory(currentMemory + 1);
+  });
+  document.querySelector("#goodbye-button").addEventListener("click", () => {
+    finalCard.close();
+    goodbyeScreen.hidden = false;
+  });
+  farewellMessage.addEventListener("animationend", (event) => {
+    if (event.animationName !== "farewell") return;
+    window.close();
+    window.setTimeout(() => {
+      if (!window.closed) closeFallback.hidden = false;
+    }, 250);
+  });
+  document.querySelector("#wait-button").addEventListener("click", () => {
+    waitResponse.hidden = false;
+  });
+</script>
 </body>
 </html>
